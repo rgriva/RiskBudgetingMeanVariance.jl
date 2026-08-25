@@ -7,6 +7,14 @@ This package calculates portfolios interpolating between Risk budgeting and
 
 `import Pkg; Pkg.add("RiskBudgetingMeanVariance")`
 
+## Numerical behavior
+
+Risk budgets in `B` are relative and are normalized internally for numerical
+conditioning. `rb_ws` checks solver status and validates the normalized weights,
+including optional return and volatility constraints, with an absolute tolerance
+of `1e-6`. If a solver does not produce a valid portfolio, `rb_ws` throws a
+descriptive error instead of returning an intermediate solver iterate.
+
 ## Example
 
 ```julia
